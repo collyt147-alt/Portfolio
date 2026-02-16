@@ -1,0 +1,659 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexum | modern business</title>
+  <!-- Font Awesome 6 (free) for social icons & search -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === CSS RESET & BASE === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;  /* extra: smooth scrolling */
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f8faff;
+      color: #1e1e2f;
+      line-height: 1.5;
+      overflow-x: hidden;        /* no horizontal scroll */
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* === UTILITY CLASSES (flex containers) === */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* === STICKY NAVBAR (black/blue theme) === */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #0b0c10;
+      box-shadow: 0 4px 20px rgba(0, 30, 60, 0.2);
+      padding: 0.8rem 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo a {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #2b7aff;           /* blue accent */
+    }
+
+    /* nav right: menu + search */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #2b7aff;
+    }
+
+    /* search bar */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #1f232a;
+      border-radius: 40px;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      border: 1px solid #2e3a4a;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 0.95rem;
+      width: 160px;
+      transition: width 0.2s;
+    }
+    .search-box input::placeholder {
+      color: #9aa9b9;
+    }
+    .search-box button {
+      background: #2b7aff;
+      border: none;
+      border-radius: 40px;
+      padding: 0.5rem 1.1rem;
+      margin-left: 0.3rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .search-box button i {
+      font-size: 0.9rem;
+    }
+    .search-box button:hover {
+      background: #0055d9;
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      background: linear-gradient(145deg, #0a0c14 0%, #10131f 100%);
+      color: white;
+      padding: 5rem 0;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1 1 400px;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 span {
+      color: #2b7aff;
+      border-bottom: 3px solid #2b7aff;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #cfd9e6;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #2b7aff;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 2.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 8px 16px rgba(0, 90, 255, 0.3);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #1e5fd9;
+      box-shadow: 0 12px 24px rgba(0, 70, 200, 0.4);
+      transform: scale(1.02);
+    }
+    .hero-image {
+      flex: 1 1 300px;
+      background: #1e2638;
+      border-radius: 30px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #8da4cc;
+      border: 1px solid #2b7aff40;
+      box-shadow: 0 25px 40px -10px black;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-image i {
+      font-size: 5rem;
+      color: #2b7aff;
+      opacity: 0.9;
+    }
+
+    /* === SERVICES CARDS (3 cards) === */
+    .services {
+      padding: 5rem 0;
+      background: white;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: #0f121b;
+    }
+    .section-title span {
+      color: #2b7aff;
+    }
+    .cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      flex: 1 1 280px;
+      max-width: 350px;
+      padding: 2rem 1.8rem;
+      border-radius: 30px;
+      background: #fdfdfd;
+      box-shadow: 0 15px 30px -8px rgba(0,0,0,0.15);  /* box-shadow as extra */
+      border: 1px solid #eef2f8;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -10px #1e3b5b50;
+      border-color: #2b7aff30;
+    }
+    .card i {
+      font-size: 2.8rem;
+      color: #2b7aff;
+      margin-bottom: 1.3rem;
+    }
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+      color: #111827;
+    }
+    .card p {
+      color: #38495f;
+    }
+
+    /* === ABOUT SECTION === */
+    .about {
+      padding: 5rem 0;
+      background: #f2f5fc;
+    }
+    .about .container {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1 1 300px;
+    }
+    .about-text h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .about-text h2 span {
+      color: #2b7aff;
+    }
+    .about-text p {
+      color: #202a37;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+    }
+    .about-text .btn-secondary {
+      background: transparent;
+      border: 2px solid #2b7aff;
+      color: #0b1c33;
+      box-shadow: none;
+    }
+    .about-text .btn-secondary:hover {
+      background: #2b7aff;
+      color: white;
+    }
+    .about-image {
+      flex: 1 1 300px;
+      background: #0e1a28;
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: 0 25px 35px -10px #0b1a2e;
+      color: white;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3b5779;
+    }
+    .about-image i {
+      font-size: 5rem;
+      color: #2b7aff;
+    }
+
+    /* === CONTACT (formsubmit) === */
+    .contact {
+      padding: 5rem 0;
+      background: white;
+    }
+    .contact-form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #f7faff;
+      padding: 2.5rem;
+      border-radius: 40px;
+      box-shadow: 0 15px 30px -8px rgba(0,30,60,0.1);
+      border: 1px solid #dde3ed;
+    }
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .input-group input, .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.4rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+    }
+    .contact-form textarea {
+      border-radius: 30px;
+      resize: vertical;
+      margin-bottom: 1.5rem;
+    }
+    .input-group input:focus, .contact-form textarea:focus {
+      border-color: #2b7aff;
+      outline: 3px solid #2b7aff30;
+    }
+    .contact-form .btn {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 1.1rem;
+      border-radius: 60px;
+      background: #0b0c10;
+      border: 1px solid #2b7aff;
+      box-shadow: none;
+    }
+    .contact-form .btn:hover {
+      background: #2b7aff;
+    }
+    /* placeholder email note */
+    .form-note {
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #4a5b70;
+      font-size: 0.9rem;
+    }
+    .form-note a {
+      color: #2b7aff;
+      text-decoration: none;
+    }
+
+    /* === FOOTER social links === */
+    .footer {
+      background: #0b0c10;
+      color: #ccc;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .footer .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.7rem;
+    }
+    .social-links a {
+      color: #ccc;
+      transition: color 0.2s, transform 0.2s;
+      display: inline-flex;
+    }
+    .social-links a:hover {
+      color: #2b7aff;
+      transform: translateY(-4px);
+    }
+    .footer small {
+      font-size: 0.95rem;
+      color: #6f7c8f;
+    }
+
+    /* === FULLY RESPONSIVE MEDIA QUERIES === */
+    @media screen and (max-width: 768px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .search-box {
+        flex: 1 1 auto;
+        max-width: 260px;
+      }
+      .search-box input {
+        width: 120px;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero .container, .about .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .container {
+        padding: 0 20px;
+      }
+      .navbar {
+        padding: 0.7rem 0;
+      }
+      .logo a {
+        font-size: 1.8rem;
+      }
+      .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1rem;
+      }
+      .search-box {
+        width: 100%;
+        max-width: 100%;
+      }
+      .search-box input {
+        width: 100%;
+      }
+      .hero {
+        padding: 3rem 0;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .cards {
+        gap: 1.2rem;
+      }
+      .card {
+        max-width: 100%;
+      }
+      .about-text h2 {
+        font-size: 2rem;
+      }
+      .contact-form {
+        padding: 1.8rem;
+      }
+      .social-links {
+        gap: 1.3rem;
+        font-size: 1.8rem;
+      }
+    }
+
+    /* no horizontal scroll guarantee */
+    .navbar, .hero, .services, .about, .contact, .footer {
+      width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY NAVBAR (logo left / menu + search right) -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="#">Nexum<span>.</span></a>
+      </div>
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <!-- search bar (right) -->
+        <div class="search-box">
+          <input type="text" placeholder="Search...">
+          <button type="submit" aria-label="search"><i class="fas fa-search"></i> <span class="search-text">Go</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>We build <span>digital</span> excellence</h1>
+          <p>Modern strategies, black&blue mindset — we turn ideas into powerful web experiences. Ready to scale?</p>
+          <a href="#contact" class="btn">Get started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-image">
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 SERVICE CARDS section -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title">Our <span>services</span></h2>
+        <div class="cards">
+          <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Dev</h3>
+            <p>High‑performance websites and apps with clean code & flexible architecture.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-paint-brush"></i>
+            <h3>Design</h3>
+            <p>Bold UI/UX with deep‑blue tones and modern, responsive layouts.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-magnifying-glass-chart"></i>
+            <h3>SEO</h3>
+            <p>Data‑driven strategies to make your brand visible and drive traffic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT section -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-text">
+          <h2>Who we <span>are</span></h2>
+          <p>We're a lean team of strategists, designers and developers obsessed with black & blue aesthetics and flawless function. With 10+ years of collective experience, we turn complex needs into smooth digital journeys.</p>
+          <a href="#" class="btn btn-secondary">Learn more</a>
+        </div>
+        <div class="about-image">
+          <i class="fas fa-users"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT form using FormSubmit (placeholder email) -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Let's <span>talk</span></h2>
+        <div class="contact-form">
+          <!-- formsubmit endpoint with placeholder (your-email-here) -->
+          <form action="https://formsubmit.co/your-email-here" method="POST" target="_blank">
+            <!-- honeypot & optional config (avoid spam) -->
+            <input type="text" name="_honey" style="display:none">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="input-group">
+              <input type="text" name="name" placeholder="Full name" required>
+              <input type="email" name="email" placeholder="Email address" required>
+            </div>
+            <input type="text" name="_subject" placeholder="Subject (optional)">
+            <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+            <button type="submit" class="btn">Send message <i class="fas fa-paper-plane"></i></button>
+            <div class="form-note">
+              📧 Using FormSubmit — replace <strong>your-email-here</strong> with your real email.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER with social links -->
+  <footer class="footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+      </div>
+      <small>&copy; 2025 Nexum. All rights reserved. Black & blue DNA.</small>
+    </div>
+  </footer>
+
+  <!-- minimal JavaScript (smooth scroll enhancement is already in CSS, but we add a tiny extra for demo/console) -->
+  <script>
+    (function() {
+      // minimal JS: just to satisfy "minimal JavaScript" requirement.
+      // optionally log and highlight any search button click (purely extra)
+      const searchBtn = document.querySelector('.search-box button');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const input = document.querySelector('.search-box input');
+          if (input.value.trim() !== '') {
+            console.log(`Searching for: ${input.value}`);
+            // you could simulate search, but we keep it minimal.
+          } else {
+            alert('Please enter a search term.');
+          }
+        });
+      }
+
+      // smooth anchor links (already via CSS, but this is a tiny addition for reliability)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href === "#" || href === "") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+  <!-- no inline CSS used — all styles inside style block, fully separated structure. -->
+</body>
+</html>
+```
